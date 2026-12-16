@@ -1,12 +1,12 @@
 """Api request/response models."""
 
-from typing import Annotated, Literal, cast
+from typing import Annotated, Any, Literal, cast
 
 import attr
 from fastapi import Path, Query
-from fastapi.responses import JSONResponse
 from pydantic import BaseModel, create_model
 from stac_pydantic.shared import BBox
+from starlette.responses import JSONResponse as StarletteJSONResponse
 
 from stac_fastapi.types.extension import ApiExtension
 from stac_fastapi.types.search import (
@@ -121,6 +121,24 @@ class ItemCollectionUri(APIRequest, DatetimeMixin):
     ] = attr.ib(default=10)
     bbox: BBox | None = attr.ib(default=None, converter=_bbox_converter)  # type: ignore [misc]
     datetime: DateTimeQueryType = attr.ib(default=None, validator=_validate_datetime)
+
+
+try:
+    import orjson
+except ImportError:  # pragma: nocover
+    orjson = None  # type: ignore[assignment]
+
+
+class JSONResponse(StarletteJSONResponse):
+    """JSON response, serialized with `orjson` when it is installed."""
+
+    def render(self, content: Any) -> bytes:
+        """Serialize the content to JSON bytes."""
+        if orjson is None:
+            return super().render(content)
+        return orjson.dumps(
+            content, option=orjson.OPT_NON_STR_KEYS | orjson.OPT_SERIALIZE_NUMPY
+        )
 
 
 class GeoJSONResponse(JSONResponse):

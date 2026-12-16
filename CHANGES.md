@@ -2,6 +2,10 @@
 
 ## [Unreleased]
 
+### Added
+
+- Serialize `JSONResponse`, `GeoJSONResponse` and `JSONSchemaResponse` with `orjson` when it is installed (`stac-fastapi.api[orjson]` extra).
+
 ## [7.1.1] - 2026-11-02
 
 ### Fixed

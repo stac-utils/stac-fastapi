@@ -8,10 +8,9 @@ from typing import Any, TypedDict
 import attr
 from fastapi import APIRouter, FastAPI, Response
 from fastapi.params import Depends
-from fastapi.responses import JSONResponse
 from pydantic import BaseModel
 
-from stac_fastapi.api.models import create_request_model
+from stac_fastapi.api.models import JSONResponse, create_request_model
 from stac_fastapi.api.routes import create_async_endpoint
 from stac_fastapi.types.extension import ApiExtension
 

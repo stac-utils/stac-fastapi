@@ -39,6 +39,9 @@ dependencies = [
 metrics = [
     "prometheus-fastapi-instrumentator>=8.1.0",
 ]
+orjson = [
+    "orjson>=3.10",
+]
 
 [dependency-groups]
 dev = [

@@ -39,6 +39,7 @@ dev = [
     "httpx2",
     "requests",
     "prometheus-fastapi-instrumentator>=8.1.0",
+    "orjson>=3.10",
 ]
 docs = [
     "black>=23.10.1",

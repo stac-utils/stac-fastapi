@@ -8,6 +8,8 @@ When not using Pydantic validation for responses, FastAPI will still use a compl
 
 Starting with stac-fastapi `5.2.0`, we've added `ENABLE_DIRECT_RESPONSE` option to by-pass the default FastAPI serialization by wrapping the endpoint responses into `starlette.Response` classes.
 
+The responses are then serialized by stac-fastapi's response classes: install `stac-fastapi.api[orjson]` to serialize them with [orjson](https://github.com/ijl/orjson), about 10 times faster than `json.dumps` on large item collections.
+
 Ref: https://github.com/stac-utils/stac-fastapi-elasticsearch-opensearch/issues/347
 
 ## Application Middlewares
